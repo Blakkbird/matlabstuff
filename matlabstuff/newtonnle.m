@@ -27,7 +27,7 @@ for k = 1:maxIter
     
     % x(k+1) = x(k) - inv(J)*F(k)
 
-    dx = - Jx \ Fx;     % same as Jacobian inv X F(x)
+    dx = - Jx \ Fx;     % same as - Jacobian inv X F(x)
     
     x_new = x + dx;
     

@@ -1,16 +1,10 @@
 clc; clear;
 
-% ---------------------------------------
-% Input your data here
-% ---------------------------------------
 x = [1 2 3 4 5]';    
 y = [2 3 5 4 6]';    
 
 n = length(x);
 
-% ---------------------------------------
-% Compute all required sums
-% ---------------------------------------
 Sx   = sum(x);
 Sx2  = sum(x.^2);
 Sx3  = sum(x.^3);
@@ -20,22 +14,17 @@ Sy   = sum(y);
 Sxy  = sum(x .* y);
 Sx2y = sum((x.^2) .* y);
 
-% ---------------------------------------
-% Form the 3×3 normal equation system
-% ---------------------------------------
-A = [
-    Sx4   Sx3   Sx2;
+A = 
+    [Sx4   Sx3   Sx2;
     Sx3   Sx2   Sx;
-    Sx2   Sx    n
-];
+    Sx2   Sx    n];
 
-B = [
-    Sx2y;
+B = 
+    [Sx2y;
     Sxy;
-    Sy
-];
+    Sy];
 
-% Solve for a, b, c
+% Solve for a, b, c (solve Ax=b)
 p = A \ B;
 
 a = p(1);
