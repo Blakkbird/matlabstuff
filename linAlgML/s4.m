@@ -19,15 +19,13 @@ w = [1 1 3]';
 A = [u v w];
 
 for i=1:3
-    for j=1:3
-        if i ~= j
-            v1 = A(:, i);
-            v2 = A(:, j);
-            n1 = (v1' * v1)^.5;
-            n2 = (v2' * v2)^.5;
-            ip = v1' * v2;
-            angle = acosd(ip/(n1*n2));
-            disp(angle)
-        end
+    for j=i+1:3     % angle(i,j) == angle(j,i) since ip is symmetric
+        v1 = A(:, i);
+        v2 = A(:, j);
+        n1 = (v1' * v1)^.5;
+        n2 = (v2' * v2)^.5;
+        ip = v1' * v2;
+        theta = acosd(ip/(n1*n2));
+        fprintf('angle(%d,%d) = %.2f deg\n', i, j, theta)
     end
 end
