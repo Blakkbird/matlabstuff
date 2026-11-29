@@ -121,7 +121,7 @@ function [v] = ge(A, b)
     r = length(piv);
     disp('upper triangular before backsub')
     disp(E)
-    if any(abs(E(r+1:end, n+1)) > tol)
+    if any(abs(E(r+1:end, n+1)) > tol) % !
         error('inconsistent')
     end
     v = zeros(n, 1);
@@ -166,7 +166,7 @@ function [v] = gj(A, b)
     if any(abs(E(r+1:end, n+1)) > tol)
         error('inconsistent')
     end
-    v(piv) = E(1:r, n+1);
+    v(piv) = E(1:r, n+1); % !
 end
 
 %% Q5
